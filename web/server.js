@@ -45,7 +45,7 @@ function configuredChallenger() {
   catch { return { version: 'unavailable', score() { throw new Error('Challenger unavailable'); } }; }
 }
 
-export function createWalletServer({ database = resolve(root, 'data/clearline.db'), policy = process.env.CLEARLINE_POLICY || undefined,
+export function createWalletServer({ database = resolve(root, 'data/datasets/clearline.db'), policy = process.env.CLEARLINE_POLICY || undefined,
   challenger = configuredChallenger(), w1Candidate = process.env.CLEARLINE_W1_CANDIDATE || 'off' } = {}) {
   if (database !== ':memory:') mkdirSync(dirname(database), { recursive: true });
   const ledger = openLedger(database, { policy, challenger, w1Candidate });

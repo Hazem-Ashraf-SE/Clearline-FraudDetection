@@ -21,7 +21,7 @@ def main():
     booster = classifier.get_booster()
     xgb = json.loads(bytes(booster.save_raw(raw_format="json")))['learner']
     assert xgb['objective']['name'] == 'binary:logistic'
-    base = float(xgb['learner_model_param']['base_score'])
+    base = float(str(xgb['learner_model_param']['base_score']).strip('[]'))
     xgb_trees = [
         [tree[key] for key in ('left_children', 'right_children', 'split_indices', 'split_conditions', 'sum_hessian')]
         for tree in xgb['gradient_booster']['model']['trees']

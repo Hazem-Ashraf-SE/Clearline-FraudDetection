@@ -2,6 +2,21 @@
 
 Newest first; keep at most three entries.
 
+## 2026-12-12 · Antigravity · Best-fit XGBoost + Isolation Forest & runnable start-all.bat
+- **Done:**
+  - Recreated Python 3.12 `.venv` inside `d:\Fraud\Clearline-FraudDetection\.venv` (`xgboost 3.4.1`, `pyarrow 19.0.1`, `pytest 9.2.0` + system site packages) and fixed `web/export_model.py` for XGBoost 3.x bracketed `base_score`.
+  - Updated application paths to match `data/datasets/`: `src/realdata/build.py` (`PaySIM` & `IBM-TabFormer`), `app/main.py` (`data/datasets/gateway.db`), `web/server.js` & `web/manage-accounts.js` (`data/datasets/clearline.db`), and `start-all.bat` (`npm.cmd`, `node web/server.js`).
+  - Upgraded `src/realdata/train.py` with best-fit regularization (`max_delta_step=1`, L1/L2, `gamma`, `min_child_weight=25..50`, `save_best=True`, explicit train–tune gap penalty) and unsupervised Isolation Forest grid tuning (`max_samples=1024..4096`, `max_features=0.7..0.8`, legit p99 drift penalty) plus lossless `joblib(..., compress=3)`.
+  - Built fresh PaySim + IBM TabFormer feature tables in `models/research/realdata-20261212/` and trained `models/research/realdata-20261212-bestfit/`.
+  - Promoted best-fit bundle `ca515ee0c88c` (XGBoost `depth4_reg` 119 trees + Isolation Forest `iso_ms4096_mf08` 100 trees, `block_threshold = 0.51`, `xgb_model.joblib` 0.05 MB, `iso_forest.joblib` 1.94 MB, `web/serving-model.json` 2.45 MB); archived `e4ce910fa0f5` to `models/archive/e4ce910fa0f5/`.
+  - Updated `configs/model-registry.json` (API DSI `dsi-6b0135641c61858a`, Wallet policy 2 `dsi-wallet-6b77bb4f209b9bcb`), `configs/protected-files.lock.json` (64 files), `web/wallet.test.js`, `.gitignore`, and rebuilt `dist/`.
+- **Best-Fit Holdout Results (1,683,215 test rows vs old `e4ce910fa0f5`):**
+  - XGBoost generalization: Train→Tune→Policy→Test ALL ROC `0.9130 → 0.8524 → 0.8425 → 0.8546`, PaySim PR `0.2042 → 0.2644 → 0.2565 → 0.3731` (vs old `0.3163`), PaySim ROC `0.8238` (vs `0.7917`).
+  - Isolation Forest: Test ALL PR `0.0320` (3.14× old `0.0102`), TabFormer PR `0.0230` (7.67× old `0.0030`), TabFormer ROC `0.7318` (vs `0.6748`), PaySim ROC `0.8168` (vs `0.8004`).
+  - Blended 55/25/20 ensemble beats both models individually on PaySim (`0.3806 PR / 0.8328 ROC`) and TabFormer (`0.0393 PR`); auto-blocks at `0.51` achieve **109 TP / 16 FP (87.2% precision, 94.8% PaySim precision, 0.00095% false block rate)** vs 0 blocks previously.
+- **Validation this session:** Python parity & realdata tests 44/44 passed; `tests/test_serving_policy.py` 13/13 passed; Clearline Wallet Node HTTP + unit tests 32/32 passed; Vite production build passed; live end-to-end startup & HTTP 200 health probe verified on both `http://127.0.0.1:8000/health` (`model_loaded: true, tracked_users: 6`) and `http://127.0.0.1:8501/health` (`model: ca515ee0c88c`).
+- **Next:** Run `start-all.bat` to launch both servers and open Clearline Wallet in your browser. Agent: none.
+
 ## 2026-12-11 · Antigravity · Dataset consolidation & standard workspace cleanup
 - **Done:** At the owner's request (Standard cleanup + dataset consolidation), moved the two active raw datasets to `data/datasets/paysim/PS_20174392719_1491204439457_log.csv` (470.67 MB) and `data/datasets/tabformer/card_transaction.v1.csv` (2,245.55 MB), and updated `src/realdata/build.py`, `.gitignore`, and `src/phase15/repo_check.py`.
 - **Removed (~5.53 GB freed):** `data/external/` (redundant PaySim/TabFormer archives & old processed parquets plus non-PaySim/TabFormer datasets: BAF, Elliptic, AML, ULB, Handbook, Zenodo, Sentinel), `data/backups/`, old synthetic CSV/parquet files (`data/transactions.csv`, `data/users.csv`, `data/feature_table.parquet`), `.streamlit/`, `security-reports/`, `models/candidate/`, and all historical `models/research/` phase directories (`phase3-*`–`phase17-*`, superseded dev runs, `remediation-20261121`, `wallet-audit-20261121`).
@@ -16,32 +31,3 @@ Newest first; keep at most three entries.
 - **Integrity:** `repo_check` checked 356 files with 0 problems. Baseline comparison found exactly 5 intended changed files and 3 new dashboard/helper/test files; all other baseline source files were unchanged.
 - **Preserved:** Serving/archived models, frozen inference/policies, model exports, source data, finished studies, ledger/server and production database. No retraining, evaluation rerun, commit or push. SHA-256 baseline used for tracked/untracked source verification.
 - **Next:** Dashboard subtask DONE; Agent: none. T-029's separately documented detection regression remains open. The dashboard correction does not improve the model's actual 0% block recall. T-012/T-013 and T-006 dependencies are unchanged.
-
-## 2026-11-22 · Claude Code · PaySim + IBM TabFormer serving model (T-029, D-033)
-- **Done:**
-  - Code: `src/realdata/` (build, train, promote, wallet_compare).
-  - Promotion: bundle `e4ce910fa0f5` is production; the old bundle and its wallet export are archived byte for byte in `models/archive/3c63142a5991/`.
-  - Registry:
-    - production `e4ce910fa0f5` / `dsi-0c37ca6cf9bb7b69`;
-    - rollback `3c63142a5991` / `dsi-da96871511b9fd3a`;
-    - wallet identities recomputed.
-  - Protected lock re-locked for the new version.
-  - Tests:
-    - version pins read the registry;
-    - Phase 11/12 replays use the archived export (`tests/archived_inputs.py`);
-    - exact exercise scores per model version (`web/wallet.test.js`);
-    - `app/lab.py` accepts a bundle with no single-currency cost.
-  - Docs: AGENTS.md production rule, README (overfitting check, known regression, rollback), D-033, TASKS, STATE.
-- **Evidence:** `models/research/realdata-20261122/`. Never rerun it. `training-report.json` discloses that run 1's test results were seen before run 2 was trained.
-- **Tests this session:**
-  - Python, serving bundle: 312 passed, 2 failed. The two failures are `test_api::test_velocity_burst_escalates` and `test_api::test_omar_flow_and_customer_verification`: a real regression, deliberately not loosened.
-  - Python under `models/ci-candidate` and `models/research/phase3-frozen/candidate`: 314/314 each, so the two failures come from the new model's behaviour, not from code.
-  - Node 49/49; Vite build passed (scratch output folder, `dist/` untouched).
-  - `repo_check` 353 files, 0 problems.
-  - Frozen-study checks: Phase 13 sources and datasets unchanged; Phase 17 `FROZEN_ARTIFACTS_OK`; remediation `REMEDIATION_FROZEN_OK`.
-- **Next:**
-  1. The owner decides on the regression: keep, add a velocity rule, retrain hybrid, or roll back. Then change those two tests only to match that decision.
-     - A rollback is `python -m src.realdata.promote --rollback models/archive/3c63142a5991`, then `python -m src.phase15.repo_check --write-lock`, then a restart.
-  2. Restart the wallet and the API (`start-all.bat`) so they load the new model.
-  3. Regenerate `docs/Clearline-Project-Report.pdf` if wanted.
-  - No commit or push. Agent: none.

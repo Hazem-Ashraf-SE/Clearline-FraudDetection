@@ -13,7 +13,8 @@ const fixturePassword = 'fixture-auth-passphrase';
 // Exact exercise scores per serving model; a new model must add its own row (the statuses below never change).
 const EXERCISE_RISK = {
   '3c63142a5991': [.8797, .9993, undefined, .0547],   // synthetic-data model, archived in models/archive/
-  'e4ce910fa0f5': [.3244, .4701, undefined, .0023],   // PaySim + TabFormer model
+  'e4ce910fa0f5': [.3244, .4701, undefined, .0023],   // PaySim + TabFormer model (5-tree run1), archived
+  'ca515ee0c88c': [.3404, .4529, undefined, .1683],   // PaySim + TabFormer best-fit model (119 XGB + 100 IF ms=4096)
 };
 const account = (username, name) => ({ username, name, password: fixturePassword });
 

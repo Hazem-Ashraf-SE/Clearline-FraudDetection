@@ -39,8 +39,8 @@ import pandas as pd
 from src.features import FEATURE_ORDER, UserState
 
 ROOT = Path(__file__).resolve().parents[2]
-PAYSIM = ROOT / "data/datasets/paysim/PS_20174392719_1491204439457_log.csv"
-TABFORMER = ROOT / "data/datasets/tabformer/card_transaction.v1.csv"
+PAYSIM = ROOT / "data/datasets/PaySIM/PS_20174392719_1491204439457_log.csv"
+TABFORMER = ROOT / "data/datasets/IBM-TabFormer/card_transaction.v1.csv"
 PAYSIM_START = datetime(2017, 1, 2)          # step 1 = Monday 00:00 (PaySim gives hours, not dates)
 TAB_CHANNEL = {"Swipe Transaction": "CARD_PRESENT", "Chip Transaction": "CARD_PRESENT", "Online Transaction": "CARD_NOT_PRESENT"}
 PAY_CHANNEL = {"TRANSFER": "TRANSFER", "CASH_OUT": "CASH_OUT", "PAYMENT": "MERCHANT_PAYMENT", "DEBIT": "DEBIT"}

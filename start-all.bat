@@ -1,7 +1,7 @@
 @echo off
 rem Starts the whole Clearline project on this computer:
-rem   1. Fraud API (FastAPI reference gateway)  http://127.0.0.1:8000   (own database: data\gateway.db)
-rem   2. Clearline Wallet (Node + React)         http://127.0.0.1:8501   (database: data\clearline.db)
+rem   1. Fraud API (FastAPI reference gateway)  http://127.0.0.1:8000   (own database: data\datasets\gateway.db)
+rem   2. Clearline Wallet (Node + React)         http://127.0.0.1:8501   (database: data\datasets\clearline.db)
 rem Each runs in its own window; close a window to stop that part.
 rem Already-running parts are left alone. Nothing here resets passwords or changes models or settings.
 setlocal
@@ -13,12 +13,12 @@ if not exist ".venv\Scripts\python.exe" (echo [ERROR] Python environment .venv i
 
 if not exist "node_modules\" (
   echo Installing wallet dependencies...
-  call npm ci || goto :fail
+  call npm.cmd ci || goto :fail
 )
 
 call :listening 8501 && goto :skipbuild
 echo Building the wallet interface...
-call npm run build || goto :fail
+call npm.cmd run build || goto :fail
 :skipbuild
 
 call :listening 8000 && (echo Fraud API is already running on port 8000.) || (
@@ -28,7 +28,7 @@ call :listening 8000 && (echo Fraud API is already running on port 8000.) || (
 
 call :listening 8501 && (echo Clearline Wallet is already running on port 8501.) || (
   echo Starting Clearline Wallet on port 8501...
-  start "Clearline Wallet - port 8501" cmd /k "npm start"
+  start "Clearline Wallet - port 8501" cmd /k "node web/server.js"
 )
 
 echo Waiting for the services to answer...

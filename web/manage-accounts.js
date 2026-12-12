@@ -31,7 +31,7 @@ async function adminPassword() {
 }
 
 async function main() {
-  const path = process.env.CLEARLINE_DB || fileURLToPath(new URL('../data/clearline.db', import.meta.url));
+  const path = process.env.CLEARLINE_DB || fileURLToPath(new URL('../data/datasets/clearline.db', import.meta.url));
   mkdirSync(dirname(path), { recursive: true });
   const ledger = openLedger(path);
   try {

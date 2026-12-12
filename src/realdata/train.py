@@ -44,15 +44,28 @@ from src.realdata import protocol
 
 ROOT = Path(__file__).resolve().parents[2]
 SEED = 42
-LEARNING_RATE = 0.05
-MAX_ROUNDS = 2000
-PATIENCE = 100
+LEARNING_RATE = 0.03
+MAX_ROUNDS = 1200
+PATIENCE = 80
 BLOCK_PRECISION_TARGET = 0.80
+# Best-fit regularized grid for 6.67M rows (PaySim + IBM TabFormer):
+# strong L1/L2, gamma, min_child_weight, subsampling, and max_delta_step=1 prevent memorizing
+# individual TabFormer users while avoiding early 5-tree underfitting.
 GRID = [
-    {"name": "depth3", "max_depth": 3, "min_child_weight": 5, "reg_lambda": 1.0, "gamma": 0.0, "subsample": 0.8, "colsample_bytree": 0.8},
-    {"name": "depth4", "max_depth": 4, "min_child_weight": 10, "reg_lambda": 5.0, "gamma": 0.0, "subsample": 0.8, "colsample_bytree": 0.8},
-    {"name": "depth6", "max_depth": 6, "min_child_weight": 20, "reg_lambda": 10.0, "gamma": 0.5, "subsample": 0.8, "colsample_bytree": 0.8},
-    {"name": "depth8_flexible", "max_depth": 8, "min_child_weight": 1, "reg_lambda": 1.0, "gamma": 0.0, "subsample": 1.0, "colsample_bytree": 1.0},
+    {"name": "depth3_reg", "max_depth": 3, "min_child_weight": 25, "reg_lambda": 50.0, "reg_alpha": 5.0,
+     "gamma": 1.0, "subsample": 0.8, "colsample_bytree": 0.7, "scale_pos_weight": 10.0, "max_delta_step": 1.0},
+    {"name": "depth4_reg", "max_depth": 4, "min_child_weight": 25, "reg_lambda": 50.0, "reg_alpha": 5.0,
+     "gamma": 1.0, "subsample": 0.8, "colsample_bytree": 0.7, "scale_pos_weight": 10.0, "max_delta_step": 1.0},
+    {"name": "depth4_strong", "max_depth": 4, "min_child_weight": 50, "reg_lambda": 100.0, "reg_alpha": 10.0,
+     "gamma": 2.0, "subsample": 0.8, "colsample_bytree": 0.7, "scale_pos_weight": 25.0, "max_delta_step": 1.0},
+    {"name": "depth5_strong", "max_depth": 5, "min_child_weight": 50, "reg_lambda": 80.0, "reg_alpha": 8.0,
+     "gamma": 1.5, "subsample": 0.8, "colsample_bytree": 0.7, "scale_pos_weight": 15.0, "max_delta_step": 1.0},
+]
+ISO_GRID = [
+    {"name": "iso_ms1024_mf08", "n_estimators": 150, "max_samples": 1024, "max_features": 0.8},
+    {"name": "iso_ms2048_mf07", "n_estimators": 120, "max_samples": 2048, "max_features": 0.7},
+    {"name": "iso_ms4096_mf07", "n_estimators": 100, "max_samples": 4096, "max_features": 0.7},
+    {"name": "iso_ms4096_mf08", "n_estimators": 100, "max_samples": 4096, "max_features": 0.8},
 ]
 
 
@@ -220,8 +233,8 @@ def write_bundle(bundle_dir, model, iso, policy, calibration, metrics):
     for name, payload in (("anomaly_calibration", calibration), ("decision_policy", policy),
                           ("feature_order", FEATURE_ORDER), ("metrics", metrics)):
         protocol.write_new(bundle_dir / f"{name}.json", payload)
-    joblib.dump(model, bundle_dir / "xgb_model.joblib")
-    joblib.dump(iso, bundle_dir / "iso_forest.joblib")
+    joblib.dump(model, bundle_dir / "xgb_model.joblib", compress=3)
+    joblib.dump(iso, bundle_dir / "iso_forest.joblib", compress=3)
     write_manifest(bundle_dir)
     return load_artifacts(bundle_dir)[1]
 
@@ -308,34 +321,97 @@ def main(argv=None):
     selection_mask = tr | tune
     for setting in GRID:
         params = {k: v for k, v in setting.items() if k != "name"}
+        spw_setting = params.pop("scale_pos_weight", spw)
         model = XGBClassifier(n_estimators=MAX_ROUNDS, learning_rate=LEARNING_RATE,
                               eval_metric=domain_mean_ap(frame.dataset.to_numpy()[tune]),
-                              callbacks=[EarlyStopping(rounds=PATIENCE, metric_name="domain_mean_ap", maximize=True)],
-                              tree_method="hist", scale_pos_weight=spw, n_jobs=12, random_state=SEED, **params)
+                              callbacks=[EarlyStopping(rounds=PATIENCE, metric_name="domain_mean_ap",
+                                                       maximize=True, save_best=True)],
+                              tree_method="hist", scale_pos_weight=spw_setting, n_jobs=12,
+                              random_state=SEED, **params)
         t0 = time.time()
         model.fit(X[tr], y[tr], eval_set=[(X[tune], y[tune])], verbose=False)
         p = np.zeros(len(frame))
         p[selection_mask] = model.predict_proba(X[selection_mask])[:, 1]
-        entry = {"name": setting["name"], **params, "best_iteration": int(model.best_iteration),
-                 "seconds": round(time.time() - t0), "train": per_dataset(frame, tr, y, p),
-                 "tune": per_dataset(frame, tune, y, p)}
+        entry = {"name": setting["name"], "scale_pos_weight": spw_setting, **params,
+                 "best_iteration": int(model.best_iteration), "seconds": round(time.time() - t0),
+                 "train": per_dataset(frame, tr, y, p), "tune": per_dataset(frame, tune, y, p)}
+        entry["train_mean_pr_auc"] = float(np.mean([entry["train"][d]["pr_auc"] for d in protocol.DATASETS]))
         entry["tune_mean_pr_auc"] = float(np.mean([entry["tune"][d]["pr_auc"] for d in protocol.DATASETS]))
+        entry["train_mean_roc_auc"] = float(np.mean([entry["train"][d]["roc_auc"] for d in protocol.DATASETS]))
+        entry["tune_mean_roc_auc"] = float(np.mean([entry["tune"][d]["roc_auc"] for d in protocol.DATASETS]))
+        entry["pr_gap"] = entry["train_mean_pr_auc"] - entry["tune_mean_pr_auc"]
+        entry["roc_gap"] = entry["train_mean_roc_auc"] - entry["tune_mean_roc_auc"]
+        # Best-fit score rewards balanced validation PR-AUC + ROC-AUC while penalizing overfitting gaps.
+        entry["best_fit_score"] = float(
+            0.70 * entry["tune_mean_pr_auc"] + 0.30 * entry["tune_mean_roc_auc"]
+            - 0.50 * max(0.0, entry["pr_gap"] - 0.015)
+            - 0.25 * max(0.0, entry["roc_gap"] - 0.08)
+        )
         report["grid"].append(entry)
-        print(f"{setting['name']:16s} trees {entry['best_iteration'] + 1:4d} tune mean PR-AUC {entry['tune_mean_pr_auc']:.4f}", flush=True)
-    best_score = max(e["tune_mean_pr_auc"] for e in report["grid"])
-    eligible = [e for e in report["grid"] if e["tune_mean_pr_auc"] >= best_score - 0.005]
-    chosen = min(eligible, key=lambda e: (e["max_depth"], -e["tune_mean_pr_auc"]))
+        print(
+            f"{setting['name']:16s} trees {entry['best_iteration'] + 1:4d} "
+            f"meanPR tr={entry['train_mean_pr_auc']:.4f} tu={entry['tune_mean_pr_auc']:.4f} "
+            f"meanROC tr={entry['train_mean_roc_auc']:.4f} tu={entry['tune_mean_roc_auc']:.4f} "
+            f"bestfit={entry['best_fit_score']:.4f}",
+            flush=True,
+        )
+    best_score = max(e["best_fit_score"] for e in report["grid"])
+    eligible = [e for e in report["grid"] if e["best_fit_score"] >= best_score - 0.004]
+    chosen = min(eligible, key=lambda e: (e["max_depth"], -e["best_fit_score"]))
     report["chosen"] = chosen["name"]
-    params = {k: chosen[k] for k in ("max_depth", "min_child_weight", "reg_lambda", "gamma", "subsample", "colsample_bytree")}
+    refit_keys = ("max_depth", "min_child_weight", "reg_lambda", "reg_alpha", "gamma",
+                  "subsample", "colsample_bytree", "max_delta_step")
+    params = {k: chosen[k] for k in refit_keys if k in chosen}
     model = XGBClassifier(n_estimators=chosen["best_iteration"] + 1, learning_rate=LEARNING_RATE,
-                          tree_method="hist", scale_pos_weight=spw, n_jobs=12, random_state=SEED, **params)
+                          tree_method="hist", scale_pos_weight=chosen.get("scale_pos_weight", spw),
+                          n_jobs=12, random_state=SEED, **params)
     model.fit(X[tr], y[tr])
+
+    # Unsupervised Isolation Forest best-fit selection (fitted strictly on legitimate training rows only).
     rng = np.random.default_rng(SEED)
     legit_train = np.flatnonzero(tr & (y == 0))
-    iso = IsolationForest(n_estimators=300, contamination=0.02, random_state=SEED, n_jobs=12)
-    iso.fit(X[rng.choice(legit_train, size=min(1_000_000, len(legit_train)), replace=False)])
-    sample = rng.choice(legit_train, size=min(300_000, len(legit_train)), replace=False)
-    legit_anomaly = -iso.score_samples(X[sample])
+    fit_idx = rng.choice(legit_train, size=min(500_000, len(legit_train)), replace=False)
+    cal_sample = rng.choice(legit_train, size=min(300_000, len(legit_train)), replace=False)
+    report["iso_grid"] = []
+    best_iso, best_iso_entry = None, None
+    for iso_cfg in ISO_GRID:
+        t0 = time.time()
+        ms = min(iso_cfg["max_samples"], len(fit_idx))
+        candidate_iso = IsolationForest(
+            n_estimators=iso_cfg["n_estimators"], max_samples=ms,
+            max_features=iso_cfg["max_features"], contamination=0.02,
+            random_state=SEED, n_jobs=12,
+        )
+        candidate_iso.fit(X[fit_idx])
+        leg_tr = -candidate_iso.score_samples(X[cal_sample])
+        tune_raw = -candidate_iso.score_samples(X[tune])
+        leg_tu = tune_raw[y[tune] == 0]
+        p50_drift = abs(float(np.percentile(leg_tr, 50) - np.percentile(leg_tu, 50)))
+        p99_drift = abs(float(np.percentile(leg_tr, 99) - np.percentile(leg_tu, 99)))
+        s_tune = np.zeros(len(frame))
+        s_tune[tune] = tune_raw
+        iso_tune = per_dataset(frame, tune, y, s_tune)
+        iso_mean_pr = float(np.mean([iso_tune[d]["pr_auc"] for d in protocol.DATASETS]))
+        iso_mean_roc = float(np.mean([iso_tune[d]["roc_auc"] for d in protocol.DATASETS]))
+        iso_score = float(0.60 * iso_mean_pr + 0.40 * iso_mean_roc - 0.50 * p99_drift)
+        iso_entry = {
+            **iso_cfg, "effective_max_samples": int(ms), "seconds": round(time.time() - t0),
+            "p50_drift": p50_drift, "p99_drift": p99_drift, "tune": iso_tune,
+            "tune_mean_pr_auc": iso_mean_pr, "tune_mean_roc_auc": iso_mean_roc,
+            "best_fit_score": iso_score,
+        }
+        report["iso_grid"].append(iso_entry)
+        print(
+            f"{iso_cfg['name']:16s} ms={ms:4d} mf={iso_cfg['max_features']:.1f} "
+            f"d99={p99_drift:.4f} meanPR={iso_mean_pr:.4f} meanROC={iso_mean_roc:.4f} "
+            f"bestfit={iso_score:.4f}",
+            flush=True,
+        )
+        if best_iso_entry is None or iso_score > best_iso_entry["best_fit_score"]:
+            best_iso, best_iso_entry = candidate_iso, iso_entry
+    iso = best_iso
+    report["chosen_iso"] = best_iso_entry["name"]
+    legit_anomaly = -iso.score_samples(X[cal_sample])
     calibration = {"p50": float(np.percentile(legit_anomaly, 50)), "p99": float(np.percentile(legit_anomaly, 99))}
     if calibration["p99"] <= calibration["p50"]:
         raise ValueError("Legitimate training data has no usable anomaly spread")

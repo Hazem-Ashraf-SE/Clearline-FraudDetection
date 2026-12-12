@@ -38,7 +38,7 @@ from src.model_artifacts import load_artifacts
 from src.risk_engine import MODEL_DIR, SHAP_LABELS, score_transaction
 from src.fraud_detection.serving_policy import apply_safeguards, identity as serving_identity
 
-DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "gateway.db"
+DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "datasets" / "gateway.db"
 logger = logging.getLogger(__name__)
 
 
