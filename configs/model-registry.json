@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "note": "Status is governance state, not quality. Only 'production' may serve decisions. Promotion requires the procedure in docs/phase14/MODEL-SELECTION-DECISION.md and written approval.",
+  "models": [
+    {
+      "id": "production-e4ce910fa0f5",
+      "status": "production",
+      "adapter": "production",
+      "path": "models",
+      "manifest_version": "e4ce910fa0f5",
+      "dsi": "dsi-0c37ca6cf9bb7b69",
+      "domain": "wallet-authorization-22",
+      "training_data": "PaySim (simulated mobile money) + IBM TabFormer (synthetic card transactions)",
+      "approved": "Project owner request in the working session, 2026-11-22",
+      "role": "Serving model for the wallet and the reference API"
+    },
+    {
+      "id": "production-3c63142a5991",
+      "status": "rollback",
+      "adapter": "production",
+      "path": "models/archive/3c63142a5991",
+      "manifest_version": "3c63142a5991",
+      "dsi": "dsi-da96871511b9fd3a",
+      "domain": "wallet-authorization-22",
+      "role": "Previous production bundle, kept for rollback (replaced 2026-11-22)"
+    },
+    {
+      "id": "sentinel-20261107-184917",
+      "status": "candidate-offline",
+      "adapter": "sentinel",
+      "path": "data/external/phase14-20261121/raw/sentinel",
+      "source": "https://huggingface.co/HarryDataScience/sentinel-fraud-xgboost",
+      "commit": "1365659cb2b48109f2912f0e2da6f1a614c702d8",
+      "license": "MIT (model); ULB data DbCL v1.0 / ODbL",
+      "xgb_model_sha256": "45be4757b558ac75f486208f791ab23bb9ed6f7c4495d7b51bfbe83a9f16eb31",
+      "domain": "ulb-pca-30",
+      "role": "External pretrained benchmark only; cannot score wallet transfers (needs V1-V28 PCA inputs)"
+    }
+  ],
+  "wallet_identities": {
+    "note": "Node wallet decision systems, recomputed by the wallet at start-up (see /health); listed for reference, not loaded here. Recomputed 2026-11-22 for model e4ce910fa0f5",
+    "policy_2": "dsi-wallet-5b0155dda4958d50",
+    "rollback_policy_1": "dsi-wallet-e89b7b5d76f2f1c1",
+    "phase11_shadow": "dsi-wallet-challenger-1a3c389f4317ccf4"
+  }
+}

@@ -1,0 +1,367 @@
+{
+ "evidence": "SIMULATION ONLY: same seed and plan through the real wallet code; labels from the simulator",
+ "before": {
+  "seed": 1841,
+  "identity": "dsi-wallet-2a39a2338c8e62bd",
+  "totals": {
+   "fraud": {
+    "payments": 128,
+    "held": 34,
+    "declined": 66,
+    "stopped_share": 0.78125,
+    "value_approved_share": 0.022131709409032276
+   },
+   "legit": {
+    "payments": 2354,
+    "held": 20,
+    "declined": 11,
+    "stopped_share": 0.013169073916737469,
+    "value_approved_share": 0.8229763004392324
+   }
+  },
+  "by_scenario": {
+   "fraud:F_app_scam": {
+    "payments": 11,
+    "held": 3,
+    "declined": 8,
+    "approved": 0,
+    "cents": 3840373,
+    "cents_approved": 0
+   },
+   "fraud:F_app_scam_moderate": {
+    "payments": 8,
+    "held": 1,
+    "declined": 0,
+    "approved": 7,
+    "cents": 154348,
+    "cents_approved": 113465
+   },
+   "fraud:F_ato_failed_logins": {
+    "payments": 14,
+    "held": 0,
+    "declined": 14,
+    "approved": 0,
+    "cents": 4654086,
+    "cents_approved": 0
+   },
+   "fraud:F_ato_low_amount": {
+    "payments": 24,
+    "held": 21,
+    "declined": 3,
+    "approved": 0,
+    "cents": 159760,
+    "cents_approved": 0
+   },
+   "fraud:F_mule_fanout": {
+    "payments": 28,
+    "held": 7,
+    "declined": 21,
+    "approved": 0,
+    "cents": 1757447,
+    "cents_approved": 0
+   },
+   "fraud:F_reset_takeover": {
+    "payments": 14,
+    "held": 1,
+    "declined": 13,
+    "approved": 0,
+    "cents": 4770004,
+    "cents_approved": 0
+   },
+   "fraud:F_seasoned_mule": {
+    "payments": 21,
+    "held": 0,
+    "declined": 0,
+    "approved": 21,
+    "cents": 268581,
+    "cents_approved": 268581
+   },
+   "fraud:F_session_hijack": {
+    "payments": 8,
+    "held": 1,
+    "declined": 7,
+    "approved": 0,
+    "cents": 1657782,
+    "cents_approved": 0
+   },
+   "legit:L_established_merchant": {
+    "payments": 33,
+    "held": 0,
+    "declined": 0,
+    "approved": 33,
+    "cents": 215728,
+    "cents_approved": 215728
+   },
+   "legit:L_gift_new_recipient": {
+    "payments": 8,
+    "held": 1,
+    "declined": 0,
+    "approved": 7,
+    "cents": 141620,
+    "cents_approved": 110206
+   },
+   "legit:L_large_known_recipient": {
+    "payments": 7,
+    "held": 1,
+    "declined": 6,
+    "approved": 0,
+    "cents": 953438,
+    "cents_approved": 0
+   },
+   "legit:L_new_merchant_purchase": {
+    "payments": 78,
+    "held": 1,
+    "declined": 0,
+    "approved": 77,
+    "cents": 638691,
+    "cents_approved": 633576
+   },
+   "legit:L_new_phone": {
+    "payments": 8,
+    "held": 0,
+    "declined": 0,
+    "approved": 8,
+    "cents": 65810,
+    "cents_approved": 65810
+   },
+   "legit:L_new_seller": {
+    "payments": 8,
+    "held": 3,
+    "declined": 5,
+    "approved": 0,
+    "cents": 2004275,
+    "cents_approved": 0
+   },
+   "legit:L_password_reset": {
+    "payments": 5,
+    "held": 1,
+    "declined": 0,
+    "approved": 4,
+    "cents": 38308,
+    "cents_approved": 33308
+   },
+   "legit:L_seller_repeat_buyer": {
+    "payments": 11,
+    "held": 1,
+    "declined": 0,
+    "approved": 10,
+    "cents": 88238,
+    "cents_approved": 78354
+   },
+   "legit:L_split_bill": {
+    "payments": 30,
+    "held": 1,
+    "declined": 0,
+    "approved": 29,
+    "cents": 74807,
+    "cents_approved": 73523
+   },
+   "legit:L_travel_new_ip": {
+    "payments": 7,
+    "held": 0,
+    "declined": 0,
+    "approved": 7,
+    "cents": 69446,
+    "cents_approved": 69446
+   },
+   "legit:routine": {
+    "payments": 2007,
+    "held": 10,
+    "declined": 0,
+    "approved": 1997,
+    "cents": 13295441,
+    "cents_approved": 13041894
+   },
+   "legit:routine_new_recipient": {
+    "payments": 152,
+    "held": 1,
+    "declined": 0,
+    "approved": 151,
+    "cents": 908507,
+    "cents_approved": 898533
+   }
+  }
+ },
+ "after": {
+  "seed": 1841,
+  "identity": "dsi-wallet-5b0155dda4958d50",
+  "totals": {
+   "fraud": {
+    "payments": 128,
+    "held": 100,
+    "declined": 0,
+    "stopped_share": 0.78125,
+    "value_approved_share": 0.022131709409032276
+   },
+   "legit": {
+    "payments": 2354,
+    "held": 26,
+    "declined": 0,
+    "stopped_share": 0.011045029736618521,
+    "value_approved_share": 0.8617774797641804
+   }
+  },
+  "by_scenario": {
+   "fraud:F_app_scam": {
+    "payments": 11,
+    "held": 11,
+    "declined": 0,
+    "approved": 0,
+    "cents": 3840373,
+    "cents_approved": 0
+   },
+   "fraud:F_app_scam_moderate": {
+    "payments": 8,
+    "held": 1,
+    "declined": 0,
+    "approved": 7,
+    "cents": 154348,
+    "cents_approved": 113465
+   },
+   "fraud:F_ato_failed_logins": {
+    "payments": 14,
+    "held": 14,
+    "declined": 0,
+    "approved": 0,
+    "cents": 4654086,
+    "cents_approved": 0
+   },
+   "fraud:F_ato_low_amount": {
+    "payments": 24,
+    "held": 24,
+    "declined": 0,
+    "approved": 0,
+    "cents": 159760,
+    "cents_approved": 0
+   },
+   "fraud:F_mule_fanout": {
+    "payments": 28,
+    "held": 28,
+    "declined": 0,
+    "approved": 0,
+    "cents": 1757447,
+    "cents_approved": 0
+   },
+   "fraud:F_reset_takeover": {
+    "payments": 14,
+    "held": 14,
+    "declined": 0,
+    "approved": 0,
+    "cents": 4770004,
+    "cents_approved": 0
+   },
+   "fraud:F_seasoned_mule": {
+    "payments": 21,
+    "held": 0,
+    "declined": 0,
+    "approved": 21,
+    "cents": 268581,
+    "cents_approved": 268581
+   },
+   "fraud:F_session_hijack": {
+    "payments": 8,
+    "held": 8,
+    "declined": 0,
+    "approved": 0,
+    "cents": 1657782,
+    "cents_approved": 0
+   },
+   "legit:L_established_merchant": {
+    "payments": 33,
+    "held": 0,
+    "declined": 0,
+    "approved": 33,
+    "cents": 215728,
+    "cents_approved": 215728
+   },
+   "legit:L_gift_new_recipient": {
+    "payments": 8,
+    "held": 1,
+    "declined": 0,
+    "approved": 7,
+    "cents": 141620,
+    "cents_approved": 110206
+   },
+   "legit:L_large_known_recipient": {
+    "payments": 7,
+    "held": 2,
+    "declined": 0,
+    "approved": 5,
+    "cents": 953438,
+    "cents_approved": 724612
+   },
+   "legit:L_new_merchant_purchase": {
+    "payments": 78,
+    "held": 2,
+    "declined": 0,
+    "approved": 76,
+    "cents": 638691,
+    "cents_approved": 625281
+   },
+   "legit:L_new_phone": {
+    "payments": 8,
+    "held": 0,
+    "declined": 0,
+    "approved": 8,
+    "cents": 65810,
+    "cents_approved": 65810
+   },
+   "legit:L_new_seller": {
+    "payments": 8,
+    "held": 8,
+    "declined": 0,
+    "approved": 0,
+    "cents": 2004275,
+    "cents_approved": 0
+   },
+   "legit:L_password_reset": {
+    "payments": 5,
+    "held": 1,
+    "declined": 0,
+    "approved": 4,
+    "cents": 38308,
+    "cents_approved": 33308
+   },
+   "legit:L_seller_repeat_buyer": {
+    "payments": 11,
+    "held": 1,
+    "declined": 0,
+    "approved": 10,
+    "cents": 88238,
+    "cents_approved": 78354
+   },
+   "legit:L_split_bill": {
+    "payments": 30,
+    "held": 0,
+    "declined": 0,
+    "approved": 30,
+    "cents": 74807,
+    "cents_approved": 74807
+   },
+   "legit:L_travel_new_ip": {
+    "payments": 7,
+    "held": 0,
+    "declined": 0,
+    "approved": 7,
+    "cents": 69446,
+    "cents_approved": 69446
+   },
+   "legit:routine": {
+    "payments": 2007,
+    "held": 10,
+    "declined": 0,
+    "approved": 1997,
+    "cents": 13295441,
+    "cents_approved": 13041894
+   },
+   "legit:routine_new_recipient": {
+    "payments": 152,
+    "held": 1,
+    "declined": 0,
+    "approved": 151,
+    "cents": 908507,
+    "cents_approved": 898533
+   }
+  }
+ }
+}

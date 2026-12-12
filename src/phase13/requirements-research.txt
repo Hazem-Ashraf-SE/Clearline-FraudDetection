@@ -1,0 +1,4 @@
+# Optional research-only packages. Install into an isolated --target, never the serving venv.
+lightgbm==4.6.0
+catboost==1.2.8
+six==1.17.0

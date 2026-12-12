@@ -1,0 +1,24 @@
+// Disposable local browser fixture. Never opens data/clearline.db.
+import { randomUUID } from 'node:crypto';
+import { resolve } from 'node:path';
+import { existsSync } from 'node:fs';
+import { accountScope, openLedger } from '../web/ledger.js';
+import { loadChallenger } from '../web/challenger.js';
+import { createWalletServer } from '../web/server.js';
+const database = resolve('models/research/phase11-readiness-20261121/browser-fixture.db');
+if (existsSync(database)) throw new Error('Browser fixture already exists; use the existing evidence');
+const challenger = loadChallenger();
+const ledger = openLedger(database, { challenger, w1Candidate: 'disabled' });
+const password = 'fixture-auth-passphrase';
+await ledger.configureAdmin(password);
+const alice = await ledger.register({ username: 'fixture_sender', name: 'Synthetic Sender', password }, 'synthetic-device', '192.0.2.1');
+await ledger.register({ username: 'fixture_recipient', name: 'Synthetic Recipient', password }, 'synthetic-other', '192.0.2.2');
+ledger.credit({ username: 'fixture_sender', amount: '2000', key: randomUUID() }, 'admin');
+const access = ledger.access(alice.token);
+const held = ledger.transfer(access, { recipient: 'fixture_recipient', amount: '300', key: randomUUID(), note: '' });
+ledger.resolveHold(accountScope, held.id, {}, 'admin', 'reject');
+ledger.transfer(access, { recipient: 'fixture_recipient', amount: '25', key: randomUUID(), note: '' });
+ledger.close();
+const server = createWalletServer({ database, challenger, w1Candidate: 'disabled' });
+server.listen(0, '127.0.0.1', () => console.log(`Fixture preview: http://127.0.0.1:${server.address().port}`));
+for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => server.close());

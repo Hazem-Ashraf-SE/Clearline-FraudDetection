@@ -1,0 +1,11 @@
+{
+  "block_threshold": 1.0,
+  "false_block_cost_usd": 8.0,
+  "probability_calibration": {
+    "slope": 3.386774643253329,
+    "intercept": 0.9494637326102224
+  },
+  "threshold_rule": "lowest block threshold with validation block precision >= 80%; hold from 0.45",
+  "training_data": "PaySim + IBM TabFormer (see models/research/realdata-20261122/training-report.json)",
+  "validation_cost_usd": 212609.45
+}

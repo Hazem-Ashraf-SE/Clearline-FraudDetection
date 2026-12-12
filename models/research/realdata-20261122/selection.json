@@ -1,0 +1,92 @@
+{
+ "criterion": "mean of the two datasets' validation PR-AUC (declared before training); decision-level validation results as a check",
+ "run1": {
+  "chosen": "depth6",
+  "trees": 5,
+  "block_threshold": 1.0,
+  "validation_pr_auc": {
+   "paysim": 0.252039763728632,
+   "tabformer": 0.0894453820425819
+  },
+  "validation_mean_pr_auc": 0.17074257288560696,
+  "validation_decisions": {
+   "all": {
+    "fraud_stopped_hold_or_block": 0.06469149225332971,
+    "fraud_blocked": 0.0,
+    "legit_held_or_blocked": 0.00031770694433171386,
+    "legit_blocked": 0.0,
+    "block_precision": null,
+    "true_positives": 0,
+    "false_positives": 0,
+    "missed_fraud": 3679
+   },
+   "paysim": {
+    "fraud_stopped_hold_or_block": 0.13549920760697307,
+    "fraud_blocked": 0.0,
+    "legit_held_or_blocked": 0.0007163644504141482,
+    "legit_blocked": 0.0,
+    "block_precision": null,
+    "true_positives": 0,
+    "false_positives": 0,
+    "missed_fraud": 1262
+   },
+   "tabformer": {
+    "fraud_stopped_hold_or_block": 0.02772031443938767,
+    "fraud_blocked": 0.0,
+    "legit_held_or_blocked": 0.00029593034631187633,
+    "legit_blocked": 0.0,
+    "block_precision": null,
+    "true_positives": 0,
+    "false_positives": 0,
+    "missed_fraud": 2417
+   }
+  },
+  "version": "e4ce910fa0f5"
+ },
+ "run2": {
+  "chosen": "depth4",
+  "trees": 14,
+  "block_threshold": 0.59,
+  "validation_pr_auc": {
+   "paysim": 0.25041410414676013,
+   "tabformer": 0.06323931503487765
+  },
+  "validation_mean_pr_auc": 0.1568267095908189,
+  "validation_decisions": {
+   "all": {
+    "fraud_stopped_hold_or_block": 0.042674639847784725,
+    "fraud_blocked": 0.02419135634683338,
+    "legit_held_or_blocked": 0.00014957735700288718,
+    "legit_blocked": 1.2754658349083404e-05,
+    "block_precision": 0.8018018018018018,
+    "true_positives": 89,
+    "false_positives": 22,
+    "missed_fraud": 3590
+   },
+   "paysim": {
+    "fraud_stopped_hold_or_block": 0.11014263074484945,
+    "fraud_blocked": 0.0705229793977813,
+    "legit_held_or_blocked": 0.0006044325050369375,
+    "legit_blocked": 0.00024625027982986343,
+    "block_precision": 0.8018018018018018,
+    "true_positives": 89,
+    "false_positives": 22,
+    "missed_fraud": 1173
+   },
+   "tabformer": {
+    "fraud_stopped_hold_or_block": 0.007447248655357882,
+    "fraud_blocked": 0.0,
+    "legit_held_or_blocked": 0.00012473097241244376,
+    "legit_blocked": 0.0,
+    "block_precision": null,
+    "true_positives": 0,
+    "false_positives": 0,
+    "missed_fraud": 2417
+   }
+  },
+  "version": "794c0518b820"
+ },
+ "selected": "run1",
+ "selected_bundle": "models/research/realdata-20261122/bundle",
+ "reason": "Run 1 ranks better on both datasets' validation splits and stops more validation fraud at similar disruption; run 2's only advantage is some automatic PaySim blocks. Test results were not used for this choice."
+}

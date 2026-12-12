@@ -1,0 +1,16 @@
+{
+  "holdout_rows": 50295,
+  "xgboost": {
+    "pr_auc": 0.9922703750048921,
+    "roc_auc": 0.9998342604163281,
+    "brier_score": 0.0014541546161916002
+  },
+  "isolation_forest_pr_auc": 0.6817645753620192,
+  "automated_block": {
+    "true_positives": 935,
+    "false_positives": 56,
+    "missed_fraud": 47,
+    "estimated_cost_usd": 34211.04,
+    "baseline_0_80_cost_usd": 155802.18
+  }
+}

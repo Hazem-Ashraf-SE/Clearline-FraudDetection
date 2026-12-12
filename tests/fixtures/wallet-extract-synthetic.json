@@ -1,0 +1,92 @@
+{
+  "provenance": {
+    "kind": "synthetic_fixture",
+    "description": "Invented fixture only; no real customer outcomes"
+  },
+  "payments": [
+    {
+      "id": "116f54c41d0405dbb10e7b04ebc31e26",
+      "wallet_id": "e8d44050873dba865aa7c170ab4cce64",
+      "recipient_id": "665d0698dbc8fb95afc25c3a4d9cf280",
+      "device_id": "263a4dbe41488fb87214b0032339dbb9",
+      "event_time": "2026-01-01T12:00:00Z",
+      "observed_at": "2026-01-01T12:00:00Z",
+      "cents": 1000,
+      "balance_cents": 100000,
+      "currency": "USD",
+      "session_verified": true,
+      "authorization_outcome": "APPROVED",
+      "authorization_known_at": "2026-01-01T12:00:00Z",
+      "cohort": "consumer",
+      "outcomes": [
+        {
+          "kind": "confirmed_fraud",
+          "known_at": "2026-03-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "b23a6a8439c0dde5515893e7c90c1e32",
+      "wallet_id": "e8d44050873dba865aa7c170ab4cce64",
+      "recipient_id": "665d0698dbc8fb95afc25c3a4d9cf280",
+      "device_id": "263a4dbe41488fb87214b0032339dbb9",
+      "event_time": "2026-01-02T12:00:00Z",
+      "observed_at": "2026-01-02T12:00:00Z",
+      "cents": 1000,
+      "balance_cents": 100000,
+      "currency": "USD",
+      "session_verified": true,
+      "authorization_outcome": "APPROVED",
+      "authorization_known_at": "2026-01-02T12:00:00Z",
+      "cohort": "consumer"
+    },
+    {
+      "id": "9f86d081884c7d659a2feaa0c55ad015",
+      "wallet_id": "e8d44050873dba865aa7c170ab4cce64",
+      "recipient_id": "665d0698dbc8fb95afc25c3a4d9cf280",
+      "device_id": "263a4dbe41488fb87214b0032339dbb9",
+      "event_time": "2026-07-01T12:00:00Z",
+      "observed_at": "2026-07-01T12:00:00Z",
+      "cents": 1000,
+      "balance_cents": 100000,
+      "currency": "USD",
+      "session_verified": true,
+      "authorization_outcome": "APPROVED",
+      "authorization_known_at": "2026-07-01T12:00:00Z",
+      "cohort": "consumer",
+      "outcomes": [
+        {
+          "kind": "confirmed_legitimate",
+          "known_at": "2026-09-05T00:00:00Z"
+        }
+      ],
+      "recipient_created_at": "2025-01-01T00:00:00Z",
+      "recipient_observed_at": "2026-07-01T11:00:00Z",
+      "session_started_at": "2026-07-01T11:00:00Z",
+      "session_observed_at": "2026-07-01T11:00:00Z"
+    },
+    {
+      "id": "a59085c76c76993b9b5269059e5e9572",
+      "wallet_id": "e8d44050873dba865aa7c170ab4cce64",
+      "recipient_id": "665d0698dbc8fb95afc25c3a4d9cf280",
+      "device_id": "263a4dbe41488fb87214b0032339dbb9",
+      "event_time": "2026-10-30T12:00:00Z",
+      "observed_at": "2026-10-30T12:00:00Z",
+      "cents": 1000,
+      "balance_cents": 100000,
+      "currency": "USD",
+      "session_verified": true,
+      "authorization_outcome": "APPROVED",
+      "authorization_known_at": "2026-10-30T12:00:00Z",
+      "cohort": "consumer",
+      "outcomes": [
+        {
+          "kind": "confirmed_fraud",
+          "known_at": "2026-10-31T00:00:00Z"
+        }
+      ]
+    }
+  ],
+  "auth_events": [],
+  "auth_coverage": []
+}

@@ -1,0 +1,21 @@
+// Disposable browser regression of the existing Phase11 monitor. Phase12 is never loaded.
+import { randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { accountScope, openLedger } from '../web/ledger.js';
+import { loadChallenger } from '../web/challenger.js';
+import { createWalletServer } from '../web/server.js';
+const database = resolve('models/research/phase12-20261121/browser-fixture.db');
+if (existsSync(database)) throw new Error('This disposable fixture already exists; preserve it');
+const challenger = loadChallenger(), ledger = openLedger(database, { challenger });
+const password = 'fixture-auth-passphrase';
+await ledger.configureAdmin(password);
+const fixture = await ledger.register({ username: 'fixture_sender', name: 'Synthetic Sender', password }, 'fixture-phone', '192.0.2.1');
+await ledger.register({ username: 'fixture_recipient', name: 'Synthetic Recipient', password }, 'fixture-other', '192.0.2.2');
+ledger.credit({ username: 'fixture_sender', amount: '1000', key: randomUUID() }, 'admin');
+const payment = ledger.transfer(ledger.access(fixture.token), { recipient: 'fixture_recipient', amount: '300', key: randomUUID(), note: '' });
+ledger.resolveHold(accountScope, payment.id, {}, 'admin', 'reject');
+ledger.close();
+const server = createWalletServer({ database, challenger });
+server.listen(0, '127.0.0.1', () => console.log(`Disposable Phase11 monitor: http://127.0.0.1:${server.address().port}`));
+for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => server.close());

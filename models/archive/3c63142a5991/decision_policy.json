@@ -1,0 +1,9 @@
+{
+  "block_threshold": 0.455,
+  "false_block_cost_usd": 8.0,
+  "validation_cost_usd": 22466.61,
+  "probability_calibration": {
+    "slope": 0.7793336315060211,
+    "intercept": -2.023856164083322
+  }
+}

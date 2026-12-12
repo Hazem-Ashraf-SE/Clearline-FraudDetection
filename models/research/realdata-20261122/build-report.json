@@ -1,0 +1,40 @@
+{
+ "paysim": {
+  "seconds": 110,
+  "warmup": {
+   "rows": 1506305,
+   "fraud": 1904
+  },
+  "train": {
+   "rows": 3207603,
+   "fraud": 3439
+  },
+  "validation": {
+   "rows": 169906,
+   "fraud": 1262
+  },
+  "test": {
+   "rows": 79506,
+   "fraud": 1592
+  }
+ },
+ "tabformer": {
+  "seconds": 470,
+  "warmup": {
+   "rows": 1589757,
+   "fraud": 1010
+  },
+  "train": {
+   "rows": 4881015,
+   "fraud": 6882
+  },
+  "validation": {
+   "rows": 1637937,
+   "fraud": 2417
+  },
+  "test": {
+   "rows": 1639673,
+   "fraud": 2033
+  }
+ }
+}

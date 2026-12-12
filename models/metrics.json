@@ -1,0 +1,33 @@
+{
+  "holdout_rows": 1683215,
+  "training_data": "PaySim (simulated mobile money) + IBM TabFormer (synthetic card transactions)",
+  "xgboost": {
+    "pr_auc": 0.1512148532569663,
+    "roc_auc": 0.8550091593371206,
+    "brier_score": 0.0019584474540398685,
+    "train_pr_auc": 0.12752450673165647,
+    "validation_pr_auc": 0.14022977153409075
+  },
+  "isolation_forest_pr_auc": 0.010235813402466525,
+  "automated_block": {
+    "true_positives": 0,
+    "false_positives": 0,
+    "missed_fraud": 3625
+  },
+  "by_dataset_test": {
+    "paysim": {
+      "pr_auc": 0.31629390432826454,
+      "roc_auc": 0.7917232093123543,
+      "fraud_rate": 0.03656239952230031,
+      "rows": 43542,
+      "fraud": 1592
+    },
+    "tabformer": {
+      "pr_auc": 0.08392337353575585,
+      "roc_auc": 0.8060940813981676,
+      "fraud_rate": 0.0012398813665895577,
+      "rows": 1639673,
+      "fraud": 2033
+    }
+  }
+}

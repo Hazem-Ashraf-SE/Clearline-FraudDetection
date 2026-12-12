@@ -1,0 +1,36 @@
+{
+  "holdout_rows": 1621,
+  "xgboost": {
+    "pr_auc": 0.9809375287492585,
+    "roc_auc": 0.9995316159250587,
+    "brier_score": 0.0028804078635506418,
+    "raw_brier_score": 0.002909858383100091,
+    "log_loss": 0.00996536843289311
+  },
+  "holdout_fraud_by_type": {
+    "ACCOUNT_TAKEOVER": {
+      "count": 3,
+      "blocked": 2
+    },
+    "CARD_TESTING": {
+      "count": 9,
+      "blocked": 9
+    },
+    "MERCHANT_COLLUSION": {
+      "count": 14,
+      "blocked": 10
+    },
+    "MULE_FANOUT": {
+      "count": 9,
+      "blocked": 8
+    }
+  },
+  "isolation_forest_pr_auc": 0.5044254966999301,
+  "automated_block": {
+    "true_positives": 29,
+    "false_positives": 1,
+    "missed_fraud": 6,
+    "estimated_cost_usd": 2841.26,
+    "baseline_0_80_cost_usd": 7628.0
+  }
+}
