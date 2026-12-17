@@ -1,4 +1,6 @@
 data/datasets/
+Clearline.ipynb
+.gitignore
 .venv/
 venv/
 node_modules/
