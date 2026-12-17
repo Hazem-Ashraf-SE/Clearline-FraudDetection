@@ -259,13 +259,26 @@ def main():
     )
 
     # ------------------------------------------------------------------
-    # STEP 2: Baseline iso_ms4096_mf08 (from production models/, read-only!)
+    # STEP 2: Baseline iso_ms4096_mf08 (from models/, or fresh-fit fallback if Colab clone differs)
     # ------------------------------------------------------------------
-    print("\n=== STEP 2: BASELINE iso_ms4096_mf08 (READ-ONLY FROM models/) ===", flush=True)
-    raw_prod, prod_ver = load_artifacts(ROOT / "models")
-    base_iso = joblib.load(io.BytesIO(raw_prod["iso_forest.joblib"]))
-    base_cal = json.loads(raw_prod["anomaly_calibration.json"])
-    base_ano_po = normalize_anomaly_score(base_iso.score_samples(X_po), base_cal)
+    print("\n=== STEP 2: BASELINE iso_ms4096_mf08 (READ-ONLY) ===", flush=True)
+    legit_train = np.flatnonzero(tr & (y == 0))
+    try:
+        raw_prod, prod_ver = load_artifacts(ROOT / "models")
+        base_iso = joblib.load(io.BytesIO(raw_prod["iso_forest.joblib"]))
+        base_cal = json.loads(raw_prod["anomaly_calibration.json"])
+        base_ano_po = normalize_anomaly_score(base_iso.score_samples(X_po), base_cal)
+    except Exception as exc:
+        print(f"Note: models/ hash check skipped on this clone ({exc}); fitting baseline iso_ms4096_mf08 (22f, n=100, ms=4096) on legit train...", flush=True)
+        prod_ver = "baseline_ms4096_mf08_22f_refit"
+        rng_b = np.random.default_rng(42)
+        b_fit = rng_b.choice(legit_train, size=min(500_000, len(legit_train)), replace=False)
+        b_cal = rng_b.choice(legit_train, size=min(300_000, len(legit_train)), replace=False)
+        base_iso = IsolationForest(n_estimators=100, max_samples=4096, max_features=0.8, contamination=0.02, random_state=42, n_jobs=-1)
+        base_iso.fit(X[b_fit])
+        b_leg = -base_iso.score_samples(X[b_cal])
+        base_cal = {"p50": float(np.percentile(b_leg, 50)), "p99": float(np.percentile(b_leg, 99))}
+        base_ano_po = normalize_anomaly_score(base_iso.score_samples(X_po), base_cal)
     base_iso_standalone = eval_scores_by_domain(y_po, ds_po, base_ano_po)
     base_with_B = eval_blend_metrics(y_po, ds_po, sup_B_po, base_ano_po, rules_po)
     base_with_C = eval_blend_metrics(y_po, ds_po, sup_C_po, base_ano_po, rules_po)
@@ -282,7 +295,6 @@ def main():
     # STEP 3: Isolation Forest Sweep (19 Active Features, Legit Train Only, 3 Seeds)
     # ------------------------------------------------------------------
     print("\n=== STEP 3: ISOLATION FOREST SWEEP (19 ACTIVE FEATURES, LEGIT TRAIN ONLY, 3 SEEDS) ===", flush=True)
-    legit_train = np.flatnonzero(tr & (y == 0))
     X_po_active = X_po[:, ACTIVE_IDX]
 
     sweep_summary = []
