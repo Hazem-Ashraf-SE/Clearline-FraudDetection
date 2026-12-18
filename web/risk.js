@@ -6,7 +6,9 @@ const checksum = readFileSync(new URL('./serving-model.sha256', import.meta.url)
 if (createHash('sha256').update(raw).digest('hex') !== checksum) throw new Error('Model export checksum differs');
 const model = JSON.parse(raw);
 export const modelInfo = { version: model.version, metrics: model.metrics, threshold: model.policy.block_threshold,
-  featureCount: model.features.length, xgboostTrees: model.xgb.length, isolationTrees: model.iso.length, weights: [.55, .25, .20] };
+  flagThreshold: model.policy.flag_threshold ?? .1793,
+  featureCount: model.features.length, xgboostTrees: model.xgb.length, isolationTrees: model.iso.length,
+  weights: model.policy.weights ?? [1.0, 0.0, 0.0] };
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 const round = (value, digits) => Number(value.toFixed(digits));
 
@@ -125,7 +127,7 @@ export function scorePayment(features) {
     decision = 'FLAG';
     rules.reasons.unshift('The first purchase after the sudden sign-in change was held for review.');
   } else if (risk >= model.policy.block_threshold) decision = 'BLOCK';
-  else if (risk >= .45 || auth) decision = 'FLAG';
+  else if (risk >= modelInfo.flagThreshold || auth) decision = 'FLAG';
   return {
     risk: round(risk, 4), decision, takeover: Boolean(takeover || (decision === 'BLOCK' && (f.recent_location_change || auth))),
     components: { supervised: round(supervised, 4), anomaly: round(anomaly, 4), rules: round(rules.score, 4) },

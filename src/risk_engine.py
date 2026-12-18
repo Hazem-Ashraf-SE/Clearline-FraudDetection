@@ -7,9 +7,9 @@ import json
 import numpy as np
 
 MODEL_DIR = Path(__file__).resolve().parent.parent / "models"
-WEIGHTS = (0.55, 0.25, 0.20)
+WEIGHTS = (1.00, 0.00, 0.00)
 FALSE_BLOCK_COST = 8.0
-FLAG_THRESHOLD = 0.45
+FLAG_THRESHOLD = 0.1793
 
 SHAP_LABELS = {
     "amount": "transfer amount",

@@ -1,109 +1,406 @@
 {
   "holdout_rows": 1683215,
   "evaluation_scope": "final_holdout",
+  "evaluated_at_utc": "2026-12-18T21:27:19.781110+00:00",
   "promotion_eligible": true,
   "training_data": "PaySim (simulated mobile money) + IBM TabFormer (synthetic card transactions)",
+  "model_architecture": {
+    "xgboost": "C_str_recency (d3_reg, 81 trees, strong temporal recency weights)",
+    "isolation_forest": "iso_ms4096_mf08 (22 features, 100 trees, max_samples=4096, advisory/telemetry)",
+    "ensemble_weights": {
+      "xgboost": 1.0,
+      "isolation_forest": 0.0,
+      "rules_blend": 0.0
+    },
+    "hard_overrides": [
+      "takeover_pattern",
+      "hold_first_low_value_attempt",
+      "api-safeguards-1",
+      "wallet-policy-2 (W1-W7)"
+    ]
+  },
+  "thresholds": {
+    "flag_threshold": 0.1793,
+    "block_threshold": 0.8,
+    "policy_profile": "Balanced (validated on policy split)"
+  },
+  "calibration": {
+    "method": "platt_unified (fitted on disjoint cal split)",
+    "slope": 2.283040774911858,
+    "intercept": 2.58145174295164,
+    "test_brier_score": 0.001674510424035536,
+    "test_log_loss": 0.009531404081983065,
+    "test_mean_predicted": 0.001778111162581023,
+    "test_actual_prevalence": 0.0021536167393945514
+  },
   "xgboost": {
-    "pr_auc": 0.11381863625522765,
-    "roc_auc": 0.854599158374242,
+    "pr_auc": 0.3300191609599897,
+    "roc_auc": 0.90129286987321,
     "fraud_rate": 0.0021536167393945514,
-    "brier_score": 0.002021155869564683,
-    "train_pr_auc": 0.13209964093999144,
-    "validation_pr_auc": 0.0882096551834268,
-    "train_roc_auc": 0.9129693994600294,
-    "validation_roc_auc": 0.8424681540923018
+    "brier_score": 0.001674510424035536,
+    "log_loss": 0.009531404081983065,
+    "train_pr_auc": 0.058976281714363345,
+    "validation_pr_auc": 0.29509931696565145,
+    "train_roc_auc": 0.8044226418310322,
+    "validation_roc_auc": 0.8827493255283779,
+    "train_log_loss": 0.010913448928652822,
+    "validation_log_loss": 0.009696328727672704
+  },
+  "split_comparison": {
+    "train": {
+      "all": {
+        "rows": 6669468,
+        "fraud": 10321,
+        "fraud_rate": 0.0015474997406089961,
+        "mean_predicted": 0.002592865459631484,
+        "pr_auc": 0.058976281714363345,
+        "roc_auc": 0.8044226418310322,
+        "log_loss": 0.010913448928652822,
+        "brier_score": 0.0016897385402529213
+      },
+      "paysim": {
+        "rows": 1788453,
+        "fraud": 3439,
+        "fraud_rate": 0.0019228909006834397,
+        "mean_predicted": 0.0064287543877284865,
+        "pr_auc": 0.16324272827724745,
+        "roc_auc": 0.8510580276593663,
+        "log_loss": 0.013229570504940346,
+        "brier_score": 0.002029034677715462
+      },
+      "tabformer": {
+        "rows": 4881015,
+        "fraud": 6882,
+        "fraud_rate": 0.0014099526430465794,
+        "mean_predicted": 0.001187357166556812,
+        "pr_auc": 0.022915179595165574,
+        "roc_auc": 0.8473399250529966,
+        "log_loss": 0.010064798682448674,
+        "brier_score": 0.0015654170220987436
+      }
+    },
+    "validation": {
+      "all": {
+        "rows": 1728539,
+        "fraud": 3679,
+        "fraud_rate": 0.002128387036682424,
+        "mean_predicted": 0.0018936308585020898,
+        "pr_auc": 0.29509931696565145,
+        "roc_auc": 0.8827493255283779,
+        "log_loss": 0.009696328727672704,
+        "brier_score": 0.0016922217199274907
+      },
+      "paysim": {
+        "rows": 90602,
+        "fraud": 1262,
+        "fraud_rate": 0.013929052338800468,
+        "mean_predicted": 0.011266843173976325,
+        "pr_auc": 0.26749561004177874,
+        "roc_auc": 0.8091271232922397,
+        "log_loss": 0.05661538340303085,
+        "brier_score": 0.011745988891424468
+      },
+      "tabformer": {
+        "rows": 1637937,
+        "fraud": 2417,
+        "fraud_rate": 0.001475636730838854,
+        "mean_predicted": 0.001375154395606022,
+        "pr_auc": 0.2901454375142163,
+        "roc_auc": 0.845627841677887,
+        "log_loss": 0.007101015115673715,
+        "brier_score": 0.0011361005667500682
+      }
+    },
+    "policy": {
+      "all": {
+        "rows": 575981,
+        "fraud": 1280,
+        "fraud_rate": 0.0022222955271094013,
+        "mean_predicted": 0.0017733921878152893,
+        "pr_auc": 0.2833021919204203,
+        "roc_auc": 0.8650356153950055,
+        "log_loss": 0.010550304531099602,
+        "brier_score": 0.0017743441619608037
+      },
+      "paysim": {
+        "rows": 30002,
+        "fraud": 339,
+        "fraud_rate": 0.011299246716885541,
+        "mean_predicted": 0.010354225107687094,
+        "pr_auc": 0.25387006737724416,
+        "roc_auc": 0.7664649712597471,
+        "log_loss": 0.047694904089834074,
+        "brier_score": 0.009526426202877915
+      },
+      "tabformer": {
+        "rows": 545979,
+        "fraud": 941,
+        "fraud_rate": 0.0017235095122706185,
+        "mean_predicted": 0.0013018682844014341,
+        "pr_auc": 0.2880828717740903,
+        "roc_auc": 0.8397130439820478,
+        "log_loss": 0.008509177901758274,
+        "brier_score": 0.0013483608084039912
+      }
+    },
+    "test": {
+      "all": {
+        "rows": 1683215,
+        "fraud": 3625,
+        "fraud_rate": 0.0021536167393945514,
+        "mean_predicted": 0.001778111162581023,
+        "pr_auc": 0.3300191609599897,
+        "roc_auc": 0.90129286987321,
+        "log_loss": 0.009531404081983065,
+        "brier_score": 0.001674510424035536
+      },
+      "paysim": {
+        "rows": 43542,
+        "fraud": 1592,
+        "fraud_rate": 0.03656239952230031,
+        "mean_predicted": 0.018078277718212393,
+        "pr_auc": 0.3486642869879491,
+        "roc_auc": 0.8190219721970999,
+        "log_loss": 0.13672526802033638,
+        "brier_score": 0.029603604985372345
+      },
+      "tabformer": {
+        "rows": 1639673,
+        "fraud": 2033,
+        "fraud_rate": 0.0012398813665895577,
+        "mean_predicted": 0.0013452554333195786,
+        "pr_auc": 0.31713828089905416,
+        "roc_auc": 0.8398018971201262,
+        "log_loss": 0.0061537335198625824,
+        "brier_score": 0.0009328450825987216
+      }
+    }
   },
   "isolation_forest_pr_auc": 0.03203711979851828,
-  "automated_block": {
-    "true_positives": 109,
-    "false_positives": 16,
-    "missed_fraud": 3516
-  },
-  "hold_or_block": {
-    "all": {
-      "fraud_stopped_hold_or_block": 0.040275862068965516,
-      "fraud_blocked": 0.030068965517241378,
-      "legit_held_or_blocked": 5.001220535964134e-05,
-      "legit_blocked": 9.526134354217398e-06,
-      "block_precision": 0.872,
-      "true_positives": 109,
-      "false_positives": 16,
-      "missed_fraud": 3516
-    },
+  "isolation_forest_roc_auc": 0.739248836220498,
+  "isolation_forest_by_dataset_test": {
     "paysim": {
-      "fraud_stopped_hold_or_block": 0.08731155778894473,
-      "fraud_blocked": 0.06846733668341709,
-      "legit_held_or_blocked": 0.00042908224076281285,
-      "legit_blocked": 0.0001430274135876043,
-      "block_precision": 0.9478260869565217,
-      "true_positives": 109,
-      "false_positives": 6,
-      "missed_fraud": 1483
+      "rows": 43542,
+      "fraud": 1592,
+      "fraud_rate": 0.03656239952230031,
+      "mean_predicted": 0.07270705157532015,
+      "pr_auc": 0.2968288883568876,
+      "roc_auc": 0.8167574463497465,
+      "log_loss": 0.34463820377410426,
+      "brier_score": 0.04141832719212261
     },
     "tabformer": {
-      "fraud_stopped_hold_or_block": 0.003443187407771766,
-      "fraud_blocked": 0.0,
-      "legit_held_or_blocked": 4.0301897853007985e-05,
-      "legit_blocked": 6.106348159546665e-06,
-      "block_precision": 0.0,
-      "true_positives": 0,
-      "false_positives": 10,
-      "missed_fraud": 2033
+      "rows": 1639673,
+      "fraud": 2033,
+      "fraud_rate": 0.0012398813665895577,
+      "mean_predicted": 0.12740999850867996,
+      "pr_auc": 0.023004415205988116,
+      "roc_auc": 0.7318065569155561,
+      "log_loss": 0.30579544760751576,
+      "brier_score": 0.0591090071141914
+    }
+  },
+  "automated_block": {
+    "true_positives": 223,
+    "false_positives": 75,
+    "missed_fraud": 3402
+  },
+  "decision_bands_test": {
+    "all": {
+      "auto_block": {
+        "flagged": 298,
+        "tp": 223,
+        "fp": 75,
+        "tn": 1679515,
+        "fn": 3402,
+        "precision": 0.7483221476510067,
+        "recall": 0.06151724137931035,
+        "fpr": 4.465375478539405e-05,
+        "fraud_per_1000": 748.3221476510067
+      },
+      "hold_band": {
+        "flagged": 2340,
+        "tp": 1089,
+        "fp": 1251,
+        "tn": 1678339,
+        "fn": 2536,
+        "precision": 0.4653846153846154,
+        "recall": 0.3004137931034483,
+        "fpr": 0.0007448246298203729,
+        "fraud_per_1000": 465.38461538461536
+      },
+      "total_stopped": {
+        "flagged": 2638,
+        "tp": 1312,
+        "fp": 1326,
+        "tn": 1678264,
+        "fn": 2313,
+        "precision": 0.4973464746019712,
+        "recall": 0.3619310344827586,
+        "fpr": 0.0007894783846057669,
+        "fraud_per_1000": 497.3464746019712
+      }
+    },
+    "paysim": {
+      "auto_block": {
+        "flagged": 298,
+        "tp": 223,
+        "fp": 75,
+        "tn": 41875,
+        "fn": 1369,
+        "precision": 0.7483221476510067,
+        "recall": 0.14007537688442212,
+        "fpr": 0.0017878426698450535,
+        "fraud_per_1000": 748.3221476510067
+      },
+      "hold_band": {
+        "flagged": 258,
+        "tp": 135,
+        "fp": 123,
+        "tn": 41827,
+        "fn": 1457,
+        "precision": 0.5232558139534884,
+        "recall": 0.08479899497487438,
+        "fpr": 0.002932061978545888,
+        "fraud_per_1000": 523.2558139534884
+      },
+      "total_stopped": {
+        "flagged": 556,
+        "tp": 358,
+        "fp": 198,
+        "tn": 41752,
+        "fn": 1234,
+        "precision": 0.6438848920863309,
+        "recall": 0.22487437185929648,
+        "fpr": 0.004719904648390941,
+        "fraud_per_1000": 643.884892086331
+      }
+    },
+    "tabformer": {
+      "auto_block": {
+        "flagged": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1637640,
+        "fn": 2033,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "fraud_per_1000": null
+      },
+      "hold_band": {
+        "flagged": 2082,
+        "tp": 954,
+        "fp": 1128,
+        "tn": 1636512,
+        "fn": 1079,
+        "precision": 0.45821325648414984,
+        "recall": 0.4692572552877521,
+        "fpr": 0.0006887960723968638,
+        "fraud_per_1000": 458.21325648414984
+      },
+      "total_stopped": {
+        "flagged": 2082,
+        "tp": 954,
+        "fp": 1128,
+        "tn": 1636512,
+        "fn": 1079,
+        "precision": 0.45821325648414984,
+        "recall": 0.4692572552877521,
+        "fpr": 0.0006887960723968638,
+        "fraud_per_1000": 458.21325648414984
+      }
     }
   },
   "by_dataset_test": {
     "paysim": {
-      "pr_auc": 0.3731323647748458,
-      "roc_auc": 0.8237997047214619,
+      "pr_auc": 0.3486642869879491,
+      "roc_auc": 0.8190219721970999,
+      "log_loss": 0.13672526802033638,
       "fraud_rate": 0.03656239952230031,
       "rows": 43542,
       "fraud": 1592
     },
     "tabformer": {
-      "pr_auc": 0.030437953364041287,
-      "roc_auc": 0.791026543715752,
+      "pr_auc": 0.31713828089905416,
+      "roc_auc": 0.8398018971201262,
+      "log_loss": 0.0061537335198625824,
       "fraud_rate": 0.0012398813665895577,
       "rows": 1639673,
       "fraud": 2033
     }
   },
-  "cost_omitted_reason": "Datasets have different currencies; hold outcomes and review costs are unavailable.",
-  "isolation_forest_roc_auc": 0.739248836220498,
-  "isolation_forest_by_dataset_test": {
-    "paysim": {
-      "pr_auc": 0.2968288883568876,
-      "roc_auc": 0.8167574463497465,
-      "fraud_rate": 0.03656239952230031,
-      "rows": 43542,
-      "fraud": 1592
+  "policy_threshold_sweep": [
+    {
+      "threshold": 0.0144,
+      "flagged": 3650,
+      "tp": 620,
+      "fp": 3030,
+      "precision": 0.16986301369863013,
+      "recall": 0.484375,
+      "fpr": 0.005272306816936111,
+      "f1": 0.2515212981744422
     },
-    "tabformer": {
-      "pr_auc": 0.023004415205988116,
-      "roc_auc": 0.7318065569155561,
-      "fraud_rate": 0.0012398813665895577,
-      "rows": 1639673,
-      "fraud": 2033
+    {
+      "threshold": 0.1,
+      "flagged": 1306,
+      "tp": 525,
+      "fp": 781,
+      "precision": 0.40199081163859113,
+      "recall": 0.41015625,
+      "fpr": 0.0013589675326822121,
+      "f1": 0.4060324825986079
+    },
+    {
+      "threshold": 0.1793,
+      "flagged": 831,
+      "tp": 459,
+      "fp": 372,
+      "precision": 0.5523465703971119,
+      "recall": 0.35859375,
+      "fpr": 0.0006472931141584928,
+      "f1": 0.43486499289436287
+    },
+    {
+      "threshold": 0.3361,
+      "flagged": 648,
+      "tp": 360,
+      "fp": 288,
+      "precision": 0.5555555555555556,
+      "recall": 0.28125,
+      "fpr": 0.0005011301528968976,
+      "f1": 0.37344398340248963
+    },
+    {
+      "threshold": 0.45,
+      "flagged": 424,
+      "tp": 267,
+      "fp": 157,
+      "precision": 0.6297169811320755,
+      "recall": 0.20859375,
+      "fpr": 0.0002731855347389338,
+      "f1": 0.3133802816901408
+    },
+    {
+      "threshold": 0.51,
+      "flagged": 413,
+      "tp": 260,
+      "fp": 153,
+      "precision": 0.6295399515738499,
+      "recall": 0.203125,
+      "fpr": 0.0002662253937264769,
+      "f1": 0.30714707619610165
+    },
+    {
+      "threshold": 0.8,
+      "flagged": 64,
+      "tp": 48,
+      "fp": 16,
+      "precision": 0.75,
+      "recall": 0.0375,
+      "fpr": 2.784056404982765e-05,
+      "f1": 0.07142857142857142
     }
-  },
-  "blended_risk_test": {
-    "all": {
-      "pr_auc": 0.09785987134386265,
-      "roc_auc": 0.770983750426777,
-      "fraud_rate": 0.0021536167393945514
-    },
-    "paysim": {
-      "pr_auc": 0.38058412535795255,
-      "roc_auc": 0.8327792643192122,
-      "fraud_rate": 0.03656239952230031,
-      "rows": 43542,
-      "fraud": 1592
-    },
-    "tabformer": {
-      "pr_auc": 0.03925230367881558,
-      "roc_auc": 0.7527236066902412,
-      "fraud_rate": 0.0012398813665895577,
-      "rows": 1639673,
-      "fraud": 2033
-    }
-  }
+  ],
+  "cost_omitted_reason": "Datasets have different currencies; hold outcomes and review costs are unavailable."
 }

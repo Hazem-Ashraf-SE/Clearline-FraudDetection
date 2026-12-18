@@ -1,11 +1,16 @@
 {
-  "block_threshold": 0.51,
+  "block_threshold": 0.8,
+  "flag_threshold": 0.1793,
+  "weights": [
+    1.0,
+    0.0,
+    0.0
+  ],
   "false_block_cost_usd": 8.0,
   "probability_calibration": {
-    "slope": 1.2560534520657396,
-    "intercept": -1.3598143221333052
+    "slope": 2.283040774911858,
+    "intercept": 2.58145174295164
   },
-  "training_data": "PaySim + IBM TabFormer; see the adjacent training-report.json",
-  "threshold_rule": "lowest policy-period block threshold with precision >= 80% and >=20 blocks; hold from 0.45",
-  "block_precision_target_met": true
+  "training_data": "PaySim (simulated mobile money) + IBM TabFormer (synthetic card transactions)",
+  "threshold_rule": "Balanced policy selected on validation policy split: FLAG >= 0.1793 (~0.10% FPR), BLOCK >= 0.8000 (>=75% precision); predictive weights 100/0/0 with advisory Isolation Forest telemetry and independent hard overrides."
 }

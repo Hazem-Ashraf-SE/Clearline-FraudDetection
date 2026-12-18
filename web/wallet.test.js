@@ -14,7 +14,8 @@ const fixturePassword = 'fixture-auth-passphrase';
 const EXERCISE_RISK = {
   '3c63142a5991': [.8797, .9993, undefined, .0547],   // synthetic-data model, archived in models/archive/
   'e4ce910fa0f5': [.3244, .4701, undefined, .0023],   // PaySim + TabFormer model (5-tree run1), archived
-  'ca515ee0c88c': [.3404, .4529, undefined, .1683],   // PaySim + TabFormer best-fit model (119 XGB + 100 IF ms=4096)
+  'ca515ee0c88c': [.3404, .4529, undefined, .1683],   // PaySim + TabFormer best-fit model (119 XGB + 100 IF ms=4096), archived
+  'f651db789b87': [.0118, .1083, undefined, .0006],   // Phase 6 C_str_recency (81t d3_reg + platt_unified + 100/0/0, FLAG>=0.1793, BLOCK>=0.8000)
 };
 const account = (username, name) => ({ username, name, password: fixturePassword });
 

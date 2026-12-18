@@ -3,17 +3,30 @@
   "note": "Status is governance state, not quality. Only 'production' may serve decisions. Promotion requires the procedure in docs/phase14/MODEL-SELECTION-DECISION.md and written approval.",
   "models": [
     {
-      "id": "production-ca515ee0c88c",
+      "id": "production-f651db789b87",
       "status": "production",
       "adapter": "production",
       "path": "models",
+      "manifest_version": "f651db789b87",
+      "dsi": "dsi-952e071e8bf7a0ff",
+      "model_dsi": "dsi-0be8e2dd6fced6d0",
+      "domain": "wallet-authorization-22",
+      "training_data": "PaySim (simulated mobile money) + IBM TabFormer (synthetic card transactions)",
+      "approved": "Project owner Phase 5/6 approval, 2026-12-18",
+      "role": "Balanced serving model (C_str_recency 81t XGBoost + platt_unified + advisory 22f iso_ms4096_mf08, weights 100/0/0, FLAG>=0.1793, BLOCK>=0.8000)"
+    },
+    {
+      "id": "production-ca515ee0c88c",
+      "status": "rollback",
+      "adapter": "production",
+      "path": "models/archive/ca515ee0c88c",
       "manifest_version": "ca515ee0c88c",
       "dsi": "dsi-6b0135641c61858a",
       "model_dsi": "dsi-7a47dbb3bb70d9fc",
       "domain": "wallet-authorization-22",
       "training_data": "PaySim (simulated mobile money) + IBM TabFormer (synthetic card transactions)",
       "approved": "Project owner request in the working session, 2026-12-12",
-      "role": "Best-fit serving model (XGBoost 119 trees + Isolation Forest 100 trees, max_samples=4096) for the wallet and reference API"
+      "role": "Previous production bundle, kept for rollback (replaced 2026-12-18)"
     },
     {
       "id": "production-e4ce910fa0f5",
@@ -51,8 +64,8 @@
     }
   ],
   "wallet_identities": {
-    "note": "Node wallet decision systems, recomputed for model ca515ee0c88c on 2026-12-12",
-    "policy_2": "dsi-wallet-6b77bb4f209b9bcb",
-    "rollback_policy_1": "dsi-wallet-9fa6c53516f65a95"
+    "note": "Node wallet decision systems, recomputed for model f651db789b87 on 2026-12-18",
+    "policy_2": "dsi-wallet-7da9b55e0c0cc480",
+    "rollback_policy_1": "dsi-wallet-40964975fbe40f3c"
   }
 }

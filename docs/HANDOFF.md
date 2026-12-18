@@ -2,6 +2,19 @@
 
 Newest first; keep at most three entries.
 
+## 2026-12-18 · Antigravity · Phase 6 Final One-Shot Test & Production Promotion (`f651db789b87`)
+- **Done:**
+  - Executed the one-shot untouched `test` evaluation (`src/realdata/phase6_final_test.py`) for the frozen Phases 1–5 **Balanced** candidate (`C_str_recency` `d3_reg` 81 trees + `platt_unified` + existing 22-feature `iso_ms4096_mf08` advisory anomaly model + predictive weights `100/0/0` + `FLAG >= 0.1793`, `BLOCK >= 0.8000`) with all hard security overrides (`takeover_pattern`, `hold_first_low_value_attempt`, `api-safeguards-1`, `wallet-policy-2` W1–W7) 100% intact.
+  - Archived previous baseline `ca515ee0c88c` intact under `models/archive/ca515ee0c88c/` and promoted `f651db789b87` (CPU-tagged XGBoost booster for bit-for-bit Python ↔ Node.js float parity) into `models/`.
+  - Updated `src/risk_engine.py` and `web/risk.js` identically (`WEIGHTS = (1.00, 0.00, 0.00)`, `FLAG_THRESHOLD = 0.1793`, `BLOCK_THRESHOLD = 0.8000`), regenerated `web/serving-model.json` (2.51 MB) and `web/serving-model.sha256` via `web/export_model.py`.
+  - Extended `web/model-dashboard.jsx` with Train/Val/Policy/Test generalization table, Auto-Block vs. Hold-Band vs. Total Stopped table, Platt calibration metrics, dynamic ensemble weights & thresholds, validation threshold sweep summary, and evaluation timestamp.
+  - Registered `f651db789b87` in `configs/model-registry.json` (API DSI `dsi-952e071e8bf7a0ff`, Model DSI `dsi-0be8e2dd6fced6d0`, Wallet policy 2 `dsi-wallet-7da9b55e0c0cc480`, rollback `ca515ee0c88c`), re-locked `configs/protected-files.lock.json` (64 files), updated `web/wallet.test.js`, appended Phase 6 cell to `Clearline.ipynb`, and rebuilt `dist/`.
+- **One-Shot Holdout Results (1,683,215 test rows, 3,625 fraud vs `ca515ee0c88c`):**
+  - Overall PR-AUC `0.1138 → 0.3300` (**2.90×**; score PR-AUC `0.0979 → 0.3300`, **3.37×**), ROC-AUC `0.8546 → 0.9013`, Log-Loss `0.01200 → 0.00953`.
+  - TabFormer PR-AUC `0.0304 → 0.3171` (**10.43×**), ROC-AUC `0.7910 → 0.8398`, Log-Loss `0.00800 → 0.00615`; PaySim PR-AUC `0.3731 → 0.3487`, ROC-AUC `0.8238 → 0.8190`, Log-Loss `0.16285 → 0.13673`.
+  - Auto-Block (`>= 0.8000`): `109 → 223 TP`, `16 → 75 FP` (`74.83%` prec, `0.0045%` FPR); Hold Band (`0.1793–0.8000`): `37 → 1,089 TP`, `68 → 1,251 FP` (`46.54%` prec, `0.0745%` FPR); Total Stopped: `146 → 1,312 TP` (`4.03% → 36.19%` recall, **9.0×** fraud caught, `49.73%` prec, `0.0789%` FPR).
+- **Next:** Sync changes to GitHub manually (`git add` / `commit` / `push`), optionally run the appended Phase 6 cell on Colab, and launch `start-all.bat` for local use. Agent: none.
+
 ## 2026-12-12 · Antigravity · Best-fit XGBoost + Isolation Forest & runnable start-all.bat
 - **Done:**
   - Recreated Python 3.12 `.venv` inside `d:\Fraud\Clearline-FraudDetection\.venv` (`xgboost 3.4.1`, `pyarrow 19.0.1`, `pytest 9.2.0` + system site packages) and fixed `web/export_model.py` for XGBoost 3.x bracketed `base_score`.
@@ -23,11 +36,3 @@ Newest first; keep at most three entries.
 - **Preserved:** Production bundle `models/` (`e4ce910fa0f5`), rollback archive `models/archive/3c63142a5991/`, `models/ci-candidate/`, `models/research/realdata-20261122/`, live databases (`data/clearline.db*`, `data/gateway.db`), and all 65 locked files in `configs/protected-files.lock.json`.
 - **Validation this session:** `python -m src.phase15.repo_check` passed (362 files checked, 0 problems); core non-HTTP Node wallet tests passed (16/16 across `model-metrics.test.js`, `policy.test.js`, `concurrency16.test.js`). Note: `.venv` points to a different Windows user profile (`C:\Users\asus\...`) and system Python 3.12 lacks `pytest`; Node tests referencing the removed Phase 11 challenger file (`models/research/phase11-20261121/...`) now fail with `ENOENT` as expected after removing historical phase artifacts.
 - **Next:** T-029 detection-regression decision remains open; Agent: none. Recreate `.venv` on the current Windows profile if running Python tests or FastAPI locally.
-
-## 2026-11-22 · Codex · Dashboard metric correction (T-029 subtask)
-- **Done:** Owner explicitly chose “Fix the dashboard first.” Extracted the existing model dashboard into `web/model-dashboard.jsx`, added safe calculation/formatting helpers and 5 regression tests. Undefined precision is N/A; zero blocks have an explicit notice; accuracy is contextualized against the block-nothing baseline. Model ranking and per-dataset results are separate from block outcomes. No hold-capture values are invented from block-only counts.
-- **Validation this session:** Node 54/54; Vite production build; actual component render checks for current/rollback/missing metadata; UI import wiring checked. Browser visual verification could not proceed: computer-use refused the Brave window because it could not verify the active URL. No browser input was performed.
-- **Delivery:** `dist/` rebuilt; refresh the existing wallet browser to load the corrected UI. No backend restart required for this frontend change. Active model data still comes from the running server.
-- **Integrity:** `repo_check` checked 356 files with 0 problems. Baseline comparison found exactly 5 intended changed files and 3 new dashboard/helper/test files; all other baseline source files were unchanged.
-- **Preserved:** Serving/archived models, frozen inference/policies, model exports, source data, finished studies, ledger/server and production database. No retraining, evaluation rerun, commit or push. SHA-256 baseline used for tracked/untracked source verification.
-- **Next:** Dashboard subtask DONE; Agent: none. T-029's separately documented detection regression remains open. The dashboard correction does not improve the model's actual 0% block recall. T-012/T-013 and T-006 dependencies are unchanged.

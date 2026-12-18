@@ -288,6 +288,10 @@ def main():
     (BUNDLE_DIR / "decision_policy.json").write_text(json.dumps(decision_policy, indent=2) + "\n", encoding="utf-8")
     (BUNDLE_DIR / "feature_order.json").write_text(json.dumps(FEATURE_ORDER, indent=2) + "\n", encoding="utf-8")
     (BUNDLE_DIR / "metrics.json").write_text(json.dumps(metrics_payload, indent=2) + "\n", encoding="utf-8")
+    # Switch fitted booster to CPU before saving so single-row production serving
+    # matches JS float64 parity bit-for-bit and runs cleanly without GPU warnings.
+    xgb_cand.set_params(device="cpu")
+    xgb_cand.get_booster().set_param({"device": "cpu"})
     joblib.dump(xgb_cand, BUNDLE_DIR / "xgb_model.joblib", compress=3)
     joblib.dump(iso_cand, BUNDLE_DIR / "iso_forest.joblib", compress=3)
     write_manifest(BUNDLE_DIR)
